@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneWorld — Sign Up & Profile</title>
+<style>
+:root{--navy:#111b40;--purple:#4935a8;--blue:#087eae;--bg:#f3f5fb;--ink:#20243a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--purple),var(--blue));color:#fff;padding:20px 16px}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:27px;font-weight:800}.tag{font-size:13px;opacity:.9}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:11px 16px;background:var(--purple);color:#fff;font-weight:bold;cursor:pointer}
+button.secondary{background:#eef0fa;color:var(--purple)}
+button.light{background:#fff;color:var(--purple)}
+main{max-width:1050px;margin:26px auto;padding:0 16px}
+.hero{background:linear-gradient(120deg,#332477,#087eae);color:white;padding:24px;border-radius:18px;margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:26px}.hero p{margin:0;line-height:1.8}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:#fff;padding:22px;border-radius:16px;box-shadow:0 3px 15px #dfe2ee}
+h2{margin:0 0 16px;font-size:21px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #d9dce8;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.note{font-size:12px;color:#697087;line-height:1.7;margin-top:12px}
+.status{padding:10px 12px;border-radius:10px;background:#f0f2fb;margin:12px 0;line-height:1.7}
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.avatar{width:68px;height:68px;border-radius:50%;background:#e8e5fb;color:var(--purple);display:grid;place-items:center;font-size:30px;font-weight:bold;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-name{font-size:20px;font-weight:bold}
+.muted{color:#70768b;font-size:13px;margin-top:4px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.brand{font-size:23px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><div class="brand">🌍 OneWorld</div><div class="tag">One World • One Platform • One Community</div></div>
+  <nav>
+   <button class="light" onclick="showSection('auth')">اکاؤنٹ</button>
+   <button class="light" onclick="showSection('profile')">میرا پروفائل</button>
+   <button class="light" id="logoutBtn" onclick="logout()" hidden>لاگ آؤٹ</button>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <h1>OneWorld میں خوش آمدید!</h1>
+  <p>اپنا اکاؤنٹ بنائیں اور اپنی ذاتی پروفائل تیار کریں۔ یہ OneWorld کے سائن اَپ اور پروفائل کے ابتدائی ڈیمو کا حصہ ہے۔</p>
+ </section>
+
+ <section id="authSection" class="layout">
+  <div class="panel">
+   <h2>✨ نیا اکاؤنٹ بنائیں</h2>
+   <form id="signupForm">
+    <label for="fullName">پورا نام</label><input id="fullName" required maxlength="60" placeholder="اپنا نام لکھیں">
+    <label for="newEmail">ای میل</label><input id="newEmail" type="email" required placeholder="name@example.com">
+    <label for="newPassword">پاس ورڈ</label><input id="newPassword" type="password" required minlength="8" placeholder="کم از کم 8 حروف">
+    <button type="submit" style="margin-top:16px">اکاؤنٹ بنائیں</button>
+   </form>
+   <div class="note">یہ صرف فرنٹ اینڈ ڈیمو ہے۔ حقیقی صارفین کے اکاؤنٹس، محفوظ پاس ورڈ، ای میل تصدیق اور سرور کے لیے بعد میں محفوظ بیک اینڈ جوڑنا ضروری ہے۔ یہاں حقیقی یا اہم پاس ورڈ استعمال نہ کریں۔</div>
+  </div>
+  <div class="panel">
+   <h2>🔐 پہلے سے اکاؤنٹ ہے؟</h2>
+   <form id="loginForm">
+    <label for="loginEmail">ای میل</label><input id="loginEmail" type="email" required placeholder="name@example.com">
+    <label for="loginPassword">پاس ورڈ</label><input id="loginPassword" type="password" required placeholder="اپنا پاس ورڈ لکھیں">
+    <button type="submit" style="margin-top:16px">لاگ اِن کریں</button>
+   </form>
+   <div id="authMessage" class="status" aria-live="polite">اکاؤنٹ بنانے کے بعد آپ اسی ڈیمو براؤزر میں لاگ اِن کر سکتے ہیں۔</div>
+  </div>
+ </section>
+
+ <section id="profileSection" class="panel hidden">
+  <div class="profile-head">
+   <div class="avatar" id="avatar">👤</div>
+   <div><div class="profile-name" id="displayName">آپ کا نام</div><div class="muted" id="displayEmail"></div></div>
+  </div>
+  <h2>👤 میری پروفائل</h2>
+  <form id="profileForm">
+   <label for="editName">نام</label><input id="editName" required maxlength="60">
+   <label for="bio">اپنے بارے میں</label><textarea id="bio" maxlength="300" placeholder="اپنے بارے میں چند الفاظ لکھیں"></textarea>
+   <label for="location">شہر</label><input id="location" maxlength="80" placeholder="مثلاً لاہور">
+   <label for="photo">پروفائل تصویر کا لنک (اختیاری)</label><input id="photo" type="url" placeholder="https://example.com/photo.jpg">
+   <div class="actions"><button type="submit">پروفائل محفوظ کریں</button><button type="button" class="secondary" onclick="showSection('auth')">اکاؤنٹ سیکشن</button></div>
+  </form>
+  <div id="profileMessage" class="status" aria-live="polite">اپنی معلومات تبدیل کرکے محفوظ کریں۔</div>
+ </section>
+</main>
+<footer>© 2026 OneWorld — One World, One Platform.</footer>
+<script>
+const USERS_KEY='oneworld_demo_users_v1';
+const SESSION_KEY='oneworld_demo_session_v1';
+const $=id=>document.getElementById(id);
+const readUsers=()=>{try{return JSON.parse(localStorage.getItem(USERS_KEY)||'{}')}catch{return {}}};
+const currentEmail=()=>localStorage.getItem(SESSION_KEY);
+function showSection(which){
+ const signed=!!currentEmail();
+ if(which==='profile'&&!signed){$('authMessage').textContent='پروفائل دیکھنے کے لیے پہلے لاگ اِن کریں۔';which='auth'}
+ $('authSection').classList.toggle('hidden',which!=='auth');
+ $('profileSection').classList.toggle('hidden',which!=='profile');
+}
+function setMessage(id,msg){$(id).textContent=msg}
+function renderProfile(){
+ const email=currentEmail();if(!email)return;
+ const user=readUsers()[email];if(!user){logout();return}
+ $('displayName').textContent=user.name||'OneWorld User';
+ $('displayEmail').textContent=email;
+ $('editName').value=user.name||'';
+ $('bio').value=user.bio||'';
+ $('location').value=user.location||'';
+ $('photo').value=user.photo||'';
+ $('avatar').innerHTML=user.photo?'<img alt="پروفائل تصویر" src="'+user.photo.replace(/"/g,'&quot;')+'">':'👤';
+ $('logoutBtn').hidden=false;
+}
+$('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('fullName').value.trim(),email=$('newEmail').value.trim().toLowerCase(),password=$('newPassword').value;
+ if(password.length<8){setMessage('authMessage','پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔');return}
+ const users=readUsers();
+ if(users[email]){setMessage('authMessage','اس ای میل سے اکاؤنٹ پہلے موجود ہے۔ لاگ اِن کریں۔');return}
+ // Demo only: browser-local hash is not a production authentication system.
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password));
+ const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+ users[email]={name,passwordHash:hash,bio:'',location:'',photo:''};
+ localStorage.setItem(USERS_KEY,JSON.stringify(users));
+ localStorage.setItem(SESSION_KEY,email);
+ $('signupForm').reset();renderProfile();showSection('profile');
+ setMessage('profileMessage','آپ کا ڈیمو اکاؤنٹ بن گیا ہے۔ پروفائل مکمل کریں۔');
+});
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value,users=readUsers(),user=users[email];
+ if(!user){setMessage('authMessage','یہ ای میل رجسٹرڈ نہیں۔ پہلے اکاؤنٹ بنائیں۔');return}
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password));
+ const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+ if(hash!==user.passwordHash){setMessage('authMessage','پاس ورڈ درست نہیں۔ دوبارہ کوشش کریں۔');return}
+ localStorage.setItem(SESSION_KEY,email);renderProfile();showSection('profile');
+});
+$('profileForm').addEventListener('submit',e=>{
+ e.preventDefault();const email=currentEmail(),users=readUsers();if(!email||!users[email])return;
+ users[email].name=$('editName').value.trim();users[email].bio=$('bio').value.trim();
+ users[email].location=$('location').value.trim();users[email].photo=$('photo').value.trim();
+ localStorage.setItem(USERS_KEY,JSON.stringify(users));renderProfile();
+ setMessage('profileMessage','پروفائل محفوظ ہوگئی۔');
+});
+function logout(){localStorage.removeItem(SESSION_KEY);$('logoutBtn').hidden=true;showSection('auth');setMessage('authMessage','آپ لاگ آؤٹ ہوگئے ہیں۔')}
+if(currentEmail()){renderProfile();showSection('profile')}else{showSection('auth')}
+</script>
+</body>
+</html>
