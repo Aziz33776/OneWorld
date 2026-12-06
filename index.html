@@ -1,217 +1,283 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OneWorld Super App</title>
+<meta name="theme-color" content="#4935a8">
+<title>OneWorld — One World, One Platform</title>
 <style>
+:root{--navy:#111b40;--purple:#4935a8;--blue:#087eae;--bg:#f3f5fb;--ink:#20243a;--muted:#72788d;--white:#fff;--line:#e6e8f0}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f5fb;
- color:#20243a;
-}
-header{
- background:linear-gradient(120deg,#111b40,#4935a8,#087eae);
- color:white;padding:22px 16px;
- text-align:center;
-}
-header h1{font-size:34px;margin:0}
-header p{margin:8px 0 0}
-.container{max-width:1100px;margin:auto;padding:18px}
-.search{
- background:white;padding:18px;border-radius:16px;
- box-shadow:0 3px 15px #ddd;margin-bottom:20px;
-}
-.search form{display:flex;gap:8px}
-.search input{
- flex:1;min-width:0;padding:14px;
- border:1px solid #ddd;border-radius:10px;font-size:16px;
-}
-button{
- border:0;border-radius:10px;padding:13px 18px;
- background:#4935a8;color:white;font-weight:bold;
- cursor:pointer;
-}
-h2{font-size:22px}
-.grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:14px;
-}
-.app{
- display:block;text-decoration:none;color:#20243a;
- background:white;border-radius:16px;
- padding:20px 8px;text-align:center;
- box-shadow:0 3px 12px #e1e3ed;
- transition:.2s;
-}
-.app:hover{transform:translateY(-4px)}
-.app .emoji{font-size:36px}
-.app h3{margin:10px 0 5px;font-size:17px}
-.app p{margin:0;color:#777;font-size:12px}
-.section{margin:28px 0}
-.welcome{
- background:linear-gradient(120deg,#332477,#087eae);
- color:white;padding:25px;border-radius:18px;
- margin-bottom:22px;
-}
-.welcome h2{margin-top:0}
-.features{
- display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
-}
-.feature{
- background:white;padding:18px;border-radius:12px;
- text-align:center;
-}
-.feature span{font-size:25px}
-footer{
- background:#151b36;color:white;
- text-align:center;padding:25px;margin-top:30px;
-}
-@media(max-width:650px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .features{grid-template-columns:repeat(2,1fr)}
- header h1{font-size:29px}
-}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--purple);color:#fff;font-weight:700;cursor:pointer}
+button:hover,.app:hover{filter:brightness(.97)}
+button.secondary{background:#eceafa;color:var(--purple)}
+button.danger{background:#fff0f0;color:#b42318}
+header{background:linear-gradient(120deg,var(--navy),var(--purple),var(--blue));color:#fff;padding:15px 16px}
+.head{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:800}.tagline{font-size:12px;opacity:.9;margin-top:3px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:#ffffff20;color:#fff;padding:9px 11px;font-size:13px}
+nav button.active{background:#fff;color:var(--purple)}
+.container{max-width:1120px;margin:20px auto;padding:0 14px}
+.welcome{background:linear-gradient(120deg,#332477,#087eae);color:#fff;padding:24px;border-radius:18px;margin-bottom:18px}
+.welcome h1{font-size:27px;margin:0 0 8px}.welcome p{margin:6px 0;line-height:1.7}
+.page{display:none}.page.active{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:15px}
+.card{background:#fff;border-radius:15px;padding:17px;margin-bottom:15px;box-shadow:0 3px 13px #dfe2ee}
+h2{font-size:20px;margin:0 0 13px}h3{font-size:16px;margin:0 0 8px}
+.section{margin:23px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.app{display:block;text-decoration:none;color:var(--ink);background:#fff;border-radius:14px;padding:16px 7px;text-align:center;box-shadow:0 3px 12px #e1e3ed;transition:.2s}
+.app:hover{transform:translateY(-3px)}.emoji{font-size:32px}.app h3{margin:8px 0 4px}.app p{margin:0;color:var(--muted);font-size:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{background:#fff;padding:14px;border-radius:12px;text-align:center}.feature span{font-size:24px}.feature p{margin:6px 0 0;font-size:13px}
+input,textarea{width:100%;padding:12px;border:1px solid #d8dce8;border-radius:10px;background:#fff;margin:5px 0 10px;min-width:0}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:700;font-size:13px;margin-top:7px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.searchform{display:flex;gap:8px}.searchform input{flex:1}
+.tabs{display:flex;gap:7px;margin-bottom:12px}.tabs button{background:#eceefa;color:var(--purple)}.tabs button.active{background:var(--purple);color:#fff}
+.hidden{display:none!important}.muted,.small{font-size:12px;color:var(--muted);line-height:1.65}
+.notice{padding:11px;border-radius:10px;background:#f0f2fb;font-size:12px;line-height:1.7;margin-top:12px}
+.profiletop{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#e8e5fb;color:var(--purple);display:grid;place-items:center;font-size:25px;font-weight:bold;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.post{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.posthead{display:flex;align-items:center;gap:9px}.posthead .postmeta{flex:1}.posttext{white-space:pre-wrap;line-height:1.7;margin:12px 0}
+.postmedia{display:block;max-width:100%;max-height:340px;border-radius:12px;margin:10px 0}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:8px 10px}
+.comment{background:#f7f8fc;padding:8px 10px;border-radius:9px;margin-top:7px;font-size:13px}
+.pill{display:inline-block;background:#eeecfb;color:var(--purple);padding:5px 9px;border-radius:20px;font-size:12px}
+.listrow{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+footer{background:#151b36;color:#fff;text-align:center;padding:23px;margin-top:30px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:repeat(2,1fr)}.welcome h1{font-size:22px}.brand{font-size:23px}.container{padding:0 10px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🌍 OneWorld</h1>
-<p>One World • One Platform • One Community</p>
+ <div class="head">
+  <div><div class="brand">🌍 OneWorld</div><div class="tagline">One World • One Platform • One Community</div></div>
+  <nav id="mainNav">
+   <button class="active" data-page="home">ہوم</button>
+   <button data-page="feed">پوسٹس</button>
+   <button data-page="profile">پروفائل</button>
+   <button data-page="friends">دوست</button>
+   <button data-page="messages">پیغامات</button>
+   <button data-page="account" id="accountNav">Login / Signup</button>
+   <button id="logoutBtn" class="hidden">Logout</button>
+  </nav>
+ </div>
 </header>
 
 <div class="container">
+<section id="home" class="page active">
+ <div class="welcome">
+  <h1>Welcome to OneWorld! 🌍</h1>
+  <p>Your digital world starts here.</p>
+  <p>سوشل میڈیا، ویڈیوز، سرچ اور رابطے — سب ایک جگہ۔</p>
+  <div class="row" style="max-width:390px;margin-top:13px">
+   <button id="heroSignup">اکاؤنٹ بنائیں</button><button class="secondary" id="heroFeed">پوسٹس دیکھیں</button>
+  </div>
+ </div>
+ <div class="layout">
+  <div>
+   <div class="card">
+    <h2>🔎 Google Search</h2>
+    <form class="searchform" action="https://www.google.com/search" method="GET" target="_blank" rel="noopener">
+     <input name="q" type="search" placeholder="Search anything on Google..." required>
+     <button type="submit">Search</button>
+    </form>
+   </div>
+   <div class="section">
+    <h2>🌐 Social Media</h2>
+    <div class="grid">
+     <a class="app" href="https://www.facebook.com/" target="_blank" rel="noopener"><div class="emoji">📘</div><h3>Facebook</h3><p>Posts & Friends</p></a>
+     <a class="app" href="https://www.instagram.com/" target="_blank" rel="noopener"><div class="emoji">📸</div><h3>Instagram</h3><p>Photos & Stories</p></a>
+     <a class="app" href="https://www.tiktok.com/" target="_blank" rel="noopener"><div class="emoji">🎵</div><h3>TikTok</h3><p>Short Videos</p></a>
+     <a class="app" href="https://www.youtube.com/" target="_blank" rel="noopener"><div class="emoji">▶️</div><h3>YouTube</h3><p>Videos & Channels</p></a>
+     <a class="app" href="https://www.snapchat.com/" target="_blank" rel="noopener"><div class="emoji">👻</div><h3>Snapchat</h3><p>Snaps & Stories</p></a>
+     <a class="app" href="https://www.pinterest.com/" target="_blank" rel="noopener"><div class="emoji">📌</div><h3>Pinterest</h3><p>Ideas & Images</p></a>
+     <a class="app" href="https://www.reddit.com/" target="_blank" rel="noopener"><div class="emoji">👽</div><h3>Reddit</h3><p>Communities</p></a>
+     <a class="app" href="https://www.linkedin.com/" target="_blank" rel="noopener"><div class="emoji">💼</div><h3>LinkedIn</h3><p>Professional Network</p></a>
+     <a class="app" href="https://x.com/" target="_blank" rel="noopener"><div class="emoji">𝕏</div><h3>X / Twitter</h3><p>News & Updates</p></a>
+    </div>
+   </div>
+   <div class="section">
+    <h2>💬 Communication</h2>
+    <div class="grid">
+     <a class="app" href="https://web.whatsapp.com/" target="_blank" rel="noopener"><div class="emoji">💬</div><h3>WhatsApp</h3><p>Messages & Calls</p></a>
+     <a class="app" href="https://www.messenger.com/" target="_blank" rel="noopener"><div class="emoji">💙</div><h3>Messenger</h3><p>Chat & Calls</p></a>
+     <a class="app" href="https://web.telegram.org/" target="_blank" rel="noopener"><div class="emoji">✈️</div><h3>Telegram</h3><p>Messages & Groups</p></a>
+     <a class="app" href="https://discord.com/" target="_blank" rel="noopener"><div class="emoji">🎮</div><h3>Discord</h3><p>Chat & Communities</p></a>
+    </div>
+   </div>
+   <div class="section">
+    <h2>🔍 Google & Internet</h2>
+    <div class="grid">
+     <a class="app" href="https://www.google.com/" target="_blank" rel="noopener"><div class="emoji">🔎</div><h3>Google</h3><p>Search Engine</p></a>
+     <a class="app" href="https://www.google.com/chrome/" target="_blank" rel="noopener"><div class="emoji">🌐</div><h3>Chrome</h3><p>Web Browser</p></a>
+     <a class="app" href="https://mail.google.com/" target="_blank" rel="noopener"><div class="emoji">✉️</div><h3>Gmail</h3><p>Email</p></a>
+     <a class="app" href="https://maps.google.com/" target="_blank" rel="noopener"><div class="emoji">🗺️</div><h3>Google Maps</h3><p>Maps & Places</p></a>
+    </div>
+   </div>
+  </div>
+  <aside>
+   <div class="card"><h2>🚀 OneWorld Features</h2>
+    <p>👤 User Profiles</p><p>📝 Posts & News Feed</p><p>❤️ Likes & Reactions</p><p>💬 Comments</p><p>👥 Friends list</p><p>🔖 Saved Posts</p><p>🔔 Notifications</p><p>💌 Private notes (demo)</p>
+   </div>
+   <div class="notice">یہ ابتدائی فرنٹ اینڈ ورژن ہے۔ اکاؤنٹ اور سرگرمی کا ڈیٹا صرف اسی براؤزر/ڈیوائس میں محفوظ ہوگا۔ حقیقی صارفین کے درمیان مشترکہ پوسٹس، دوست، لاگ اِن اور چیٹ کے لیے محفوظ Backend اور Database درکار ہیں۔</div>
+  </aside>
+ </div>
+</section>
 
-<div class="welcome">
-<h2>Welcome to OneWorld!</h2>
-<p>Your digital world starts here.</p>
-<p>سوشل میڈیا، ویڈیوز، سرچ اور رابطے — سب ایک جگہ۔</p>
+<section id="account" class="page">
+ <div class="card">
+  <h2>🔐 OneWorld Account</h2>
+  <div class="tabs"><button id="signupTab" class="active">نیا اکاؤنٹ بنائیں</button><button id="loginTab" class="secondary">لاگ اِن</button></div>
+  <form id="signupForm">
+   <label>پورا نام</label><input id="suName" maxlength="60" autocomplete="name" required placeholder="اپنا نام لکھیں">
+   <label>ای میل</label><input id="suEmail" type="email" autocomplete="email" required placeholder="name@example.com">
+   <label>پاس ورڈ (کم از کم 8 حروف)</label><input id="suPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="پاس ورڈ">
+   <button type="submit">اکاؤنٹ بنائیں</button>
+  </form>
+  <form id="loginForm" class="hidden">
+   <label>ای میل</label><input id="liEmail" type="email" autocomplete="email" required>
+   <label>پاس ورڈ</label><input id="liPassword" type="password" autocomplete="current-password" required>
+   <button type="submit">لاگ اِن کریں</button>
+  </form>
+  <div id="authMessage" class="notice" aria-live="polite">نوٹ: یہ ٹیسٹ/ڈیمو اکاؤنٹ ہے۔ یہاں اپنا اصل یا کسی دوسری سروس کا پاس ورڈ استعمال نہ کریں۔</div>
+ </div>
+</section>
+
+<section id="feed" class="page">
+ <div class="layout">
+  <div>
+   <div class="card"><h2>📝 نئی پوسٹ</h2>
+    <textarea id="postText" maxlength="2000" placeholder="آپ کے ذہن میں کیا ہے؟"></textarea>
+    <input id="postImage" type="url" placeholder="تصویر کا براہِ راست لنک (اختیاری)">
+    <button id="publishPost">پوسٹ شیئر کریں</button>
+   </div>
+   <div class="card"><h2>🌍 News Feed</h2><div id="feedList"></div></div>
+  </div>
+  <aside><div class="card"><h2>🔖 محفوظ پوسٹس</h2><div id="savedList" class="small">ابھی کوئی محفوظ پوسٹ نہیں۔</div></div>
+   <div class="card"><h2>🔔 Notifications</h2><div id="notificationList" class="small">ابھی کوئی نوٹیفکیشن نہیں۔</div></div></aside>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="card">
+  <div class="profiletop"><div class="avatar" id="profileAvatar">👤</div><div><h2 id="profileHeading">میری پروفائل</h2><div class="muted" id="profileEmail"></div></div></div>
+  <label>نام</label><input id="profileName" maxlength="60">
+  <label>شہر</label><input id="profileCity" maxlength="80" placeholder="مثلاً لاہور">
+  <label>اپنے بارے میں</label><textarea id="profileBio" maxlength="300" placeholder="اپنے بارے میں چند الفاظ"></textarea>
+  <label>پروفائل تصویر کا لنک (اختیاری)</label><input id="profilePhoto" type="url" placeholder="https://example.com/photo.jpg">
+  <button id="saveProfile">پروفائل محفوظ کریں</button>
+  <div id="profileMessage" class="notice">اپنی معلومات تبدیل کرکے محفوظ کریں۔</div>
+ </div>
+</section>
+
+<section id="friends" class="page">
+ <div class="card"><h2>👥 Friends / دوست</h2><p class="small">اس ڈیمو میں آپ اپنی دوستوں کی فہرست مقامی طور پر بنا سکتے ہیں۔ یہ نام دوسرے صارفین کو نظر نہیں آئیں گے۔</p>
+  <div class="row"><input id="friendInput" placeholder="دوست کا نام"><button id="addFriend">شامل کریں</button></div><div id="friendsList"></div>
+ </div>
+</section>
+
+<section id="messages" class="page">
+ <div class="card"><h2>💬 Messages / ذاتی نوٹس</h2>
+  <div class="notice">یہ صرف اسی ڈیوائس میں محفوظ ہونے والے ذاتی نوٹس ہیں، کسی دوسرے شخص کو پیغام نہیں بھیجتے۔ حقیقی نجی چیٹ کے لیے Backend درکار ہے۔</div>
+  <textarea id="messageInput" placeholder="اپنا نوٹ لکھیں..."></textarea><button id="saveMessage">نوٹ محفوظ کریں</button><div id="messagesList"></div>
+ </div>
+</section>
 </div>
 
-<div class="search">
-<h2>🔎 Google Search</h2>
-<form action="https://www.google.com/search" method="GET" target="_blank">
-<input name="q" type="search" placeholder="Search anything on Google...">
-<button type="submit">Search</button>
-</form>
-</div>
+<footer><h2>🌍 OneWorld</h2><p>One World • One Platform • One Community</p><p>© 2026 OneWorld Super App</p></footer>
 
-<div class="section">
-<h2>🌐 Social Media</h2>
-<div class="grid">
-
-<a class="app" href="https://www.facebook.com/" target="_blank" rel="noopener">
-<div class="emoji">📘</div><h3>Facebook</h3><p>Posts & Friends</p>
-</a>
-
-<a class="app" href="https://www.instagram.com/" target="_blank" rel="noopener">
-<div class="emoji">📸</div><h3>Instagram</h3><p>Photos & Stories</p>
-</a>
-
-<a class="app" href="https://www.tiktok.com/" target="_blank" rel="noopener">
-<div class="emoji">🎵</div><h3>TikTok</h3><p>Short Videos</p>
-</a>
-
-<a class="app" href="https://www.youtube.com/" target="_blank" rel="noopener">
-<div class="emoji">▶️</div><h3>YouTube</h3><p>Videos & Channels</p>
-</a>
-
-<a class="app" href="https://www.snapchat.com/" target="_blank" rel="noopener">
-<div class="emoji">👻</div><h3>Snapchat</h3><p>Snaps & Stories</p>
-</a>
-
-<a class="app" href="https://www.pinterest.com/" target="_blank" rel="noopener">
-<div class="emoji">📌</div><h3>Pinterest</h3><p>Ideas & Images</p>
-</a>
-
-<a class="app" href="https://www.reddit.com/" target="_blank" rel="noopener">
-<div class="emoji">👽</div><h3>Reddit</h3><p>Communities</p>
-</a>
-
-<a class="app" href="https://www.linkedin.com/" target="_blank" rel="noopener">
-<div class="emoji">💼</div><h3>LinkedIn</h3><p>Professional Network</p>
-</a>
-
-<a class="app" href="https://x.com/" target="_blank" rel="noopener">
-<div class="emoji">𝕏</div><h3>X / Twitter</h3><p>News & Updates</p>
-</a>
-
-</div>
-</div>
-
-<div class="section">
-<h2>💬 Communication</h2>
-<div class="grid">
-
-<a class="app" href="https://web.whatsapp.com/" target="_blank" rel="noopener">
-<div class="emoji">💬</div><h3>WhatsApp</h3><p>Messages & Calls</p>
-</a>
-
-<a class="app" href="https://www.messenger.com/" target="_blank" rel="noopener">
-<div class="emoji">💙</div><h3>Messenger</h3><p>Chat & Calls</p>
-</a>
-
-<a class="app" href="https://web.telegram.org/" target="_blank" rel="noopener">
-<div class="emoji">✈️</div><h3>Telegram</h3><p>Messages & Groups</p>
-</a>
-
-<a class="app" href="https://discord.com/" target="_blank" rel="noopener">
-<div class="emoji">🎮</div><h3>Discord</h3><p>Chat & Communities</p>
-</a>
-
-</div>
-</div>
-
-<div class="section">
-<h2>🔍 Google & Internet</h2>
-<div class="grid">
-
-<a class="app" href="https://www.google.com/" target="_blank" rel="noopener">
-<div class="emoji">🔎</div><h3>Google</h3><p>Search Engine</p>
-</a>
-
-<a class="app" href="https://www.google.com/chrome/" target="_blank" rel="noopener">
-<div class="emoji">🌐</div><h3>Chrome</h3><p>Web Browser</p>
-</a>
-
-<a class="app" href="https://mail.google.com/" target="_blank" rel="noopener">
-<div class="emoji">✉️</div><h3>Gmail</h3><p>Email</p>
-</a>
-
-<a class="app" href="https://maps.google.com/" target="_blank" rel="noopener">
-<div class="emoji">🗺️</div><h3>Google Maps</h3><p>Maps & Places</p>
-</a>
-
-</div>
-</div>
-
-<div class="section">
-<h2>🚀 OneWorld Original Features</h2>
-<div class="features">
-<div class="feature"><span>👥</span><p>Friends & Followers</p></div>
-<div class="feature"><span>❤️</span><p>Likes & Reactions</p></div>
-<div class="feature"><span>💬</span><p>Comments & Replies</p></div>
-<div class="feature"><span>🔗</span><p>Share & Repost</p></div>
-<div class="feature"><span>🔖</span><p>Saved Posts</p></div>
-<div class="feature"><span>🎬</span><p>Videos & Reels</p></div>
-<div class="feature"><span>👤</span><p>User Profiles</p></div>
-<div class="feature"><span>🔔</span><p>Notifications</p></div>
-<div class="feature"><span>💰</span><p>Creator Earnings</p></div>
-</div>
-</div>
-
-</div>
-
-<footer>
-<h2>🌍 OneWorld</h2>
-<p>One World, One Platform.</p>
-<p>© 2026 OneWorld Super App</p>
-</footer>
-
+<script>
+'use strict';
+const DB_KEY='oneworld_demo_db_v2',SESSION_KEY='oneworld_demo_session_v2';
+const $=id=>document.getElementById(id);
+const blankDB=()=>({users:{},posts:[],friends:{},messages:{},notifications:{}});
+let db;
+try{db=JSON.parse(localStorage.getItem(DB_KEY))||blankDB()}catch(e){db=blankDB()}
+function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(db))}catch(e){alert('اس براؤزر میں اسٹوریج کی جگہ دستیاب نہیں۔')}}
+function currentEmail(){return localStorage.getItem(SESSION_KEY)||''}
+function currentUser(){return db.users[currentEmail()]||null}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function safeHttpUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+async function passwordHash(password){if(!window.crypto?.subtle)throw new Error('اس براؤزر میں محفوظ ڈیمو لاگ اِن دستیاب نہیں۔');const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password));return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function setMessage(id,text){$(id).textContent=text}
+function go(page){
+ if(['feed','profile','friends','messages'].includes(page)&&!currentUser()){go('account');setMessage('authMessage','اس حصے کے لیے پہلے ڈیمو اکاؤنٹ بنائیں یا لاگ اِن کریں۔');return}
+ document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+ $(page).classList.add('active');
+ document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='profile')renderProfile();if(page==='feed'){renderFeed();renderSidePanels()}if(page==='friends')renderFriends();if(page==='messages')renderMessages();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateNav(){const signed=!!currentUser();$('accountNav').textContent=signed?'اکاؤنٹ':'Login / Signup';$('logoutBtn').classList.toggle('hidden',!signed)}
+function authMode(mode){$('signupForm').classList.toggle('hidden',mode!=='signup');$('loginForm').classList.toggle('hidden',mode!=='login');$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');}
+$('signupTab').addEventListener('click',()=>authMode('signup'));$('loginTab').addEventListener('click',()=>authMode('login'));
+$('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();const name=$('suName').value.trim(),email=$('suEmail').value.trim().toLowerCase(),password=$('suPassword').value;
+ if(password.length<8){setMessage('authMessage','پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔');return}
+ if(db.users[email]){setMessage('authMessage','یہ ای میل پہلے سے موجود ہے۔ لاگ اِن کریں۔');authMode('login');$('liEmail').value=email;return}
+ try{db.users[email]={name,hash:await passwordHash(password),city:'',bio:'',photo:''};db.friends[email]=[];db.messages[email]=[];db.notifications[email]=[];saveDB();localStorage.setItem(SESSION_KEY,email);$('signupForm').reset();updateNav();setMessage('profileMessage','آپ کا ڈیمو اکاؤنٹ بن گیا ہے۔ پروفائل مکمل کریں۔');go('profile')}
+ catch(err){setMessage('authMessage',err.message||'اکاؤنٹ نہیں بن سکا۔')}
+});
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=$('liEmail').value.trim().toLowerCase(),password=$('liPassword').value;
+ try{const u=db.users[email];if(!u||u.hash!==await passwordHash(password)){setMessage('authMessage','ای میل یا پاس ورڈ درست نہیں۔');return}localStorage.setItem(SESSION_KEY,email);$('loginForm').reset();updateNav();go('profile')}
+ catch(err){setMessage('authMessage',err.message||'لاگ اِن نہیں ہو سکا۔')}
+});
+function logout(){localStorage.removeItem(SESSION_KEY);updateNav();go('home')}
+$('logoutBtn').addEventListener('click',logout);
+$('mainNav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+$('heroSignup').addEventListener('click',()=>go('account'));$('heroFeed').addEventListener('click',()=>go('feed'));
+function renderProfile(){
+ const u=currentUser();if(!u)return;
+ $('profileHeading').textContent=u.name||'میری پروفائل';$('profileEmail').textContent=currentEmail();
+ $('profileName').value=u.name||'';$('profileCity').value=u.city||'';$('profileBio').value=u.bio||'';$('profilePhoto').value=u.photo||'';
+ const photo=safeHttpUrl(u.photo||'');$('profileAvatar').innerHTML=photo?'<img alt="Profile photo" src="'+escapeHTML(photo)+'">':'👤';
+}
+$('saveProfile').addEventListener('click',()=>{
+ const u=currentUser();if(!u)return;const photo=$('profilePhoto').value.trim();
+ if(photo&&!safeHttpUrl(photo)){setMessage('profileMessage','تصویر کا لنک درست نہیں۔ https:// سے شروع ہونے والا لنک دیں۔');return}
+ u.name=$('profileName').value.trim();u.city=$('profileCity').value.trim();u.bio=$('profileBio').value.trim();u.photo=photo;saveDB();renderProfile();updateNav();setMessage('profileMessage','پروفائل محفوظ ہوگئی۔');
+});
+$('publishPost').addEventListener('click',()=>{
+ const u=currentUser();if(!u){go('account');return}
+ const text=$('postText').value.trim(),image=$('postImage').value.trim();
+ if(!text&&!image){alert('پوسٹ میں کچھ لکھیں یا تصویر کا لنک دیں۔');return}
+ if(image&&!safeHttpUrl(image)){alert('تصویر کا لنک درست نہیں۔');return}
+ db.posts.unshift({id:Date.now()+Math.random(),email:currentEmail(),name:u.name,text,image,likes:[],comments:[],saved:false,created:new Date().toLocaleString()});
+ db.notifications[currentEmail()].unshift('آپ نے ایک نئی پوسٹ شیئر کی۔');saveDB();$('postText').value='';$('postImage').value='';renderFeed();renderSidePanels();
+});
+function renderFeed(){
+ const box=$('feedList');if(!db.posts.length){box.innerHTML='<p class="muted">ابھی کوئی پوسٹ نہیں۔ آپ پہلی پوسٹ شیئر کریں!</p>';return}
+ box.innerHTML=db.posts.map(p=>{
+ const liked=p.likes.includes(currentEmail()),photo=safeHttpUrl(p.image||'');
+ return `<article class="post"><div class="posthead"><div class="avatar">👤</div><div class="postmeta"><b>${escapeHTML(p.name)}</b><div class="muted">${escapeHTML(p.created||'')}</div></div></div><div class="posttext">${escapeHTML(p.text)}</div>${photo?`<a href="${escapeHTML(photo)}" target="_blank" rel="noopener"><img class="postmedia" src="${escapeHTML(photo)}" alt="Post image" loading="lazy"></a>`:''}<div class="actions"><button class="${liked?'':'secondary'}" data-action="like" data-id="${p.id}">❤️ ${liked?'پسند کیا':'Like'} (${p.likes.length})</button><button class="secondary" data-action="comment" data-id="${p.id}">💬 تبصرہ (${p.comments.length})</button><button class="secondary" data-action="save" data-id="${p.id}">${p.saved?'🔖 محفوظ':'🔖 Save'}</button><button class="secondary" data-action="share" data-id="${p.id}">↗ Share</button></div>${p.comments.map(c=>`<div class="comment"><b>${escapeHTML(c.name)}:</b> ${escapeHTML(c.text)}</div>`).join('')}</article>`;
+ }).join('');
+}
+$('feedList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;const p=db.posts.find(x=>String(x.id)===b.dataset.id);if(!p)return;
+ if(b.dataset.action==='like'){const email=currentEmail();p.likes=p.likes.includes(email)?p.likes.filter(x=>x!==email):[...p.likes,email];}
+ if(b.dataset.action==='save')p.saved=!p.saved;
+ if(b.dataset.action==='comment'){const text=prompt('اپنا تبصرہ لکھیں:');if(text?.trim())p.comments.push({name:currentUser()?.name||'User',text:text.trim()});}
+ if(b.dataset.action==='share'){const text=`${p.name} on OneWorld: ${p.text}`;try{if(navigator.share)await navigator.share({title:'OneWorld',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('پوسٹ کا متن کاپی ہوگیا۔')}else alert(text)}catch(err){}}
+ saveDB();renderFeed();renderSidePanels();
+});
+function renderSidePanels(){
+ const saved=db.posts.filter(p=>p.saved);$('savedList').innerHTML=saved.length?saved.map(p=>`<div class="listrow">${escapeHTML(p.name)}: ${escapeHTML(p.text.slice(0,75))}</div>`).join(''):'ابھی کوئی محفوظ پوسٹ نہیں۔';
+ const notices=db.notifications[currentEmail()]||[];$('notificationList').innerHTML=notices.length?notices.slice(0,10).map(n=>`<div class="listrow">🔔 ${escapeHTML(n)}</div>`).join(''):'ابھی کوئی نوٹیفکیشن نہیں۔';
+}
+$('addFriend').addEventListener('click',()=>{const name=$('friendInput').value.trim();if(!name)return;db.friends[currentEmail()].push(name);saveDB();$('friendInput').value='';renderFriends()});
+function renderFriends(){const arr=db.friends[currentEmail()]||[];$('friendsList').innerHTML=arr.length?arr.map((n,i)=>`<div class="listrow"><span>👤 ${escapeHTML(n)}</span><button class="danger" data-remove="${i}">ہٹائیں</button></div>`).join(''):'<p class="muted">ابھی فہرست خالی ہے۔</p>'}
+$('friendsList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;db.friends[currentEmail()].splice(Number(b.dataset.remove),1);saveDB();renderFriends()});
+$('saveMessage').addEventListener('click',()=>{const text=$('messageInput').value.trim();if(!text)return;db.messages[currentEmail()].unshift({text,time:new Date().toLocaleString()});saveDB();$('messageInput').value='';renderMessages()});
+function renderMessages(){const arr=db.messages[currentEmail()]||[];$('messagesList').innerHTML=arr.map(m=>`<div class="listrow"><span>🗨️ ${escapeHTML(m.text)}</span><span class="muted">${escapeHTML(m.time)}</span></div>`).join('')||'<p class="muted">ابھی کوئی نوٹ محفوظ نہیں۔</p>'}
+if(currentEmail()&&!currentUser())localStorage.removeItem(SESSION_KEY);
+updateNav();
+</script>
 </body>
 </html>
