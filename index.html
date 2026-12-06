@@ -1,99 +1,217 @@
 
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OneWorld - Super App</title>
+<title>OneWorld Super App</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f0f2f5;font-family:Arial,sans-serif;color:#202124}
-header{background:#075e54;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:6px}
-nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;top:0;box-shadow:0 2px 5px #ddd}
-nav a{color:#075e54;text-decoration:none;font-weight:bold}
-main{max-width:650px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 7px #ddd}
-.welcome{text-align:center}
-button{background:#087f70;color:white;border:0;padding:10px 15px;border-radius:8px;margin:4px;cursor:pointer}
-input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.feature{text-align:center;padding:20px 5px;background:white;border-radius:12px}
-.post{border-top:1px solid #eee;padding-top:12px}
-footer{text-align:center;padding:20px;color:#666}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5fb;
+ color:#20243a;
+}
+header{
+ background:linear-gradient(120deg,#111b40,#4935a8,#087eae);
+ color:white;padding:22px 16px;
+ text-align:center;
+}
+header h1{font-size:34px;margin:0}
+header p{margin:8px 0 0}
+.container{max-width:1100px;margin:auto;padding:18px}
+.search{
+ background:white;padding:18px;border-radius:16px;
+ box-shadow:0 3px 15px #ddd;margin-bottom:20px;
+}
+.search form{display:flex;gap:8px}
+.search input{
+ flex:1;min-width:0;padding:14px;
+ border:1px solid #ddd;border-radius:10px;font-size:16px;
+}
+button{
+ border:0;border-radius:10px;padding:13px 18px;
+ background:#4935a8;color:white;font-weight:bold;
+ cursor:pointer;
+}
+h2{font-size:22px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+}
+.app{
+ display:block;text-decoration:none;color:#20243a;
+ background:white;border-radius:16px;
+ padding:20px 8px;text-align:center;
+ box-shadow:0 3px 12px #e1e3ed;
+ transition:.2s;
+}
+.app:hover{transform:translateY(-4px)}
+.app .emoji{font-size:36px}
+.app h3{margin:10px 0 5px;font-size:17px}
+.app p{margin:0;color:#777;font-size:12px}
+.section{margin:28px 0}
+.welcome{
+ background:linear-gradient(120deg,#332477,#087eae);
+ color:white;padding:25px;border-radius:18px;
+ margin-bottom:22px;
+}
+.welcome h2{margin-top:0}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.feature{
+ background:white;padding:18px;border-radius:12px;
+ text-align:center;
+}
+.feature span{font-size:25px}
+footer{
+ background:#151b36;color:white;
+ text-align:center;padding:25px;margin-top:30px;
+}
+@media(max-width:650px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:repeat(2,1fr)}
+ header h1{font-size:29px}
+}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🌍 OneWorld</h1>
-<p>One World, One Platform</p>
+<p>One World • One Platform • One Community</p>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#friends">Friends</a>
-<a href="#videos">Videos</a>
-<a href="#profile">Profile</a>
-</nav>
+<div class="container">
 
-<main>
-<section class="card welcome" id="home">
+<div class="welcome">
 <h2>Welcome to OneWorld!</h2>
-<p>دنیا بھر کے لوگوں سے ایک ہی جگہ جڑیں۔</p>
-</section>
+<p>Your digital world starts here.</p>
+<p>سوشل میڈیا، ویڈیوز، سرچ اور رابطے — سب ایک جگہ۔</p>
+</div>
 
-<section class="card">
-<h3>✍️ Create a Post</h3>
-<textarea id="postText" placeholder="What's on your mind?"></textarea>
-<button onclick="addPost()">Publish Post</button>
-</section>
+<div class="search">
+<h2>🔎 Google Search</h2>
+<form action="https://www.google.com/search" method="GET" target="_blank">
+<input name="q" type="search" placeholder="Search anything on Google...">
+<button type="submit">Search</button>
+</form>
+</div>
 
-<section class="card" id="posts">
-<h3>🌐 News Feed</h3>
-<div id="feed">Welcome to OneWorld!</div>
-</section>
+<div class="section">
+<h2>🌐 Social Media</h2>
+<div class="grid">
 
-<section class="card" id="friends">
-<h3>👥 Friends & Followers</h3>
-<p>Friends | Followers | Following | Subscribers</p>
-</section>
+<a class="app" href="https://www.facebook.com/" target="_blank" rel="noopener">
+<div class="emoji">📘</div><h3>Facebook</h3><p>Posts & Friends</p>
+</a>
 
-<section class="card" id="videos">
-<h3>🎬 Videos & Photos</h3>
-<p>Share your photos and videos with the world.</p>
-</section>
+<a class="app" href="https://www.instagram.com/" target="_blank" rel="noopener">
+<div class="emoji">📸</div><h3>Instagram</h3><p>Photos & Stories</p>
+</a>
 
-<section class="grid">
-<div class="feature">❤️<br>Likes</div>
-<div class="feature">💬<br>Comments</div>
-<div class="feature">🔗<br>Share</div>
-<div class="feature">🔖<br>Save</div>
-<div class="feature">✉️<br>Messages</div>
-<div class="feature">🔔<br>Notifications</div>
-</section>
+<a class="app" href="https://www.tiktok.com/" target="_blank" rel="noopener">
+<div class="emoji">🎵</div><h3>TikTok</h3><p>Short Videos</p>
+</a>
 
-<section class="card" id="profile">
-<h3>👤 My Profile</h3>
-<p>OneWorld User Profile</p>
-</section>
-</main>
+<a class="app" href="https://www.youtube.com/" target="_blank" rel="noopener">
+<div class="emoji">▶️</div><h3>YouTube</h3><p>Videos & Channels</p>
+</a>
 
-<footer>© 2026 OneWorld Super App</footer>
+<a class="app" href="https://www.snapchat.com/" target="_blank" rel="noopener">
+<div class="emoji">👻</div><h3>Snapchat</h3><p>Snaps & Stories</p>
+</a>
 
-<script>
-function addPost(){
- const input=document.getElementById("postText");
- const value=input.value.trim();
- if(!value){alert("Please write something first!");return;}
- const post=document.createElement("div");
- post.className="post";
- post.textContent=value;
- document.getElementById("feed").prepend(post);
- input.value="";
-}
-</script>
+<a class="app" href="https://www.pinterest.com/" target="_blank" rel="noopener">
+<div class="emoji">📌</div><h3>Pinterest</h3><p>Ideas & Images</p>
+</a>
+
+<a class="app" href="https://www.reddit.com/" target="_blank" rel="noopener">
+<div class="emoji">👽</div><h3>Reddit</h3><p>Communities</p>
+</a>
+
+<a class="app" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+<div class="emoji">💼</div><h3>LinkedIn</h3><p>Professional Network</p>
+</a>
+
+<a class="app" href="https://x.com/" target="_blank" rel="noopener">
+<div class="emoji">𝕏</div><h3>X / Twitter</h3><p>News & Updates</p>
+</a>
+
+</div>
+</div>
+
+<div class="section">
+<h2>💬 Communication</h2>
+<div class="grid">
+
+<a class="app" href="https://web.whatsapp.com/" target="_blank" rel="noopener">
+<div class="emoji">💬</div><h3>WhatsApp</h3><p>Messages & Calls</p>
+</a>
+
+<a class="app" href="https://www.messenger.com/" target="_blank" rel="noopener">
+<div class="emoji">💙</div><h3>Messenger</h3><p>Chat & Calls</p>
+</a>
+
+<a class="app" href="https://web.telegram.org/" target="_blank" rel="noopener">
+<div class="emoji">✈️</div><h3>Telegram</h3><p>Messages & Groups</p>
+</a>
+
+<a class="app" href="https://discord.com/" target="_blank" rel="noopener">
+<div class="emoji">🎮</div><h3>Discord</h3><p>Chat & Communities</p>
+</a>
+
+</div>
+</div>
+
+<div class="section">
+<h2>🔍 Google & Internet</h2>
+<div class="grid">
+
+<a class="app" href="https://www.google.com/" target="_blank" rel="noopener">
+<div class="emoji">🔎</div><h3>Google</h3><p>Search Engine</p>
+</a>
+
+<a class="app" href="https://www.google.com/chrome/" target="_blank" rel="noopener">
+<div class="emoji">🌐</div><h3>Chrome</h3><p>Web Browser</p>
+</a>
+
+<a class="app" href="https://mail.google.com/" target="_blank" rel="noopener">
+<div class="emoji">✉️</div><h3>Gmail</h3><p>Email</p>
+</a>
+
+<a class="app" href="https://maps.google.com/" target="_blank" rel="noopener">
+<div class="emoji">🗺️</div><h3>Google Maps</h3><p>Maps & Places</p>
+</a>
+
+</div>
+</div>
+
+<div class="section">
+<h2>🚀 OneWorld Original Features</h2>
+<div class="features">
+<div class="feature"><span>👥</span><p>Friends & Followers</p></div>
+<div class="feature"><span>❤️</span><p>Likes & Reactions</p></div>
+<div class="feature"><span>💬</span><p>Comments & Replies</p></div>
+<div class="feature"><span>🔗</span><p>Share & Repost</p></div>
+<div class="feature"><span>🔖</span><p>Saved Posts</p></div>
+<div class="feature"><span>🎬</span><p>Videos & Reels</p></div>
+<div class="feature"><span>👤</span><p>User Profiles</p></div>
+<div class="feature"><span>🔔</span><p>Notifications</p></div>
+<div class="feature"><span>💰</span><p>Creator Earnings</p></div>
+</div>
+</div>
+
+</div>
+
+<footer>
+<h2>🌍 OneWorld</h2>
+<p>One World, One Platform.</p>
+<p>© 2026 OneWorld Super App</p>
+</footer>
 
 </body>
 </html>
